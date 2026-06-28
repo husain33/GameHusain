@@ -1,0 +1,1628 @@
+
+# Create a single combined HTML file with inline CSS and JS
+single_file_content = '''<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameVerse - Online Gaming Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ff6b35;
+            --secondary: #f7c531;
+            --accent: #00d4ff;
+            --dark: #0a0a1a;
+            --darker: #050510;
+            --card: #12122a;
+            --card-hover: #1a1a3e;
+            --text: #ffffff;
+            --text-muted: #8892b0;
+            --gradient-1: linear-gradient(135deg, #ff6b35 0%, #f7c531 100%);
+            --gradient-2: linear-gradient(135deg, #00d4ff 0%, #7b2cbf 100%);
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            --glow: 0 0 20px rgba(255, 107, 53, 0.5);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--darker);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 26, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--primary);
+            text-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
+        }
+
+        .logo i {
+            font-size: 2rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-1);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--card);
+            padding: 8px 15px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 107, 53, 0.3);
+        }
+
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+        }
+
+        #usernameDisplay {
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        .coins {
+            color: var(--secondary);
+            font-weight: 700;
+        }
+
+        .btn-login, .btn-logout {
+            padding: 10px 25px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-login {
+            background: var(--gradient-1);
+            color: white;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--glow);
+        }
+
+        .btn-logout {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-logout:hover {
+            color: #ff4757;
+            border-color: #ff4757;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--text);
+            border-radius: 3px;
+            transition: all 0.3s;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(255, 107, 53, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 50%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                var(--darker);
+            padding-top: 80px;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            padding: 0 20px;
+        }
+
+        .glitch {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 5rem;
+            font-weight: 900;
+            color: var(--text);
+            position: relative;
+            text-shadow: 
+                0 0 10px rgba(255, 107, 53, 0.8),
+                0 0 20px rgba(255, 107, 53, 0.5),
+                0 0 40px rgba(255, 107, 53, 0.3);
+            animation: glitch 2s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 100% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin: 15px 0;
+            font-weight: 600;
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .btn-glow, .btn-outline {
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-glow {
+            background: var(--gradient-1);
+            color: white;
+            box-shadow: 0 0 30px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-glow:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 50px rgba(255, 107, 53, 0.6);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-num {
+            display: block;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .hero-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        /* ===== CATEGORIES ===== */
+        .categories {
+            padding: 80px 0;
+            background: var(--dark);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--text);
+        }
+
+        .section-title i {
+            color: var(--primary);
+            margin-right: 10px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+
+        .category-card {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .category-card i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .category-card span {
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .category-card:hover,
+        .category-card.active {
+            background: var(--gradient-1);
+            border-color: transparent;
+            transform: translateY(-5px);
+        }
+
+        .category-card:hover i,
+        .category-card.active i,
+        .category-card:hover span,
+        .category-card.active span {
+            color: white;
+        }
+
+        /* ===== GAMES SECTION ===== */
+        .games-section {
+            padding: 80px 0;
+            background: var(--darker);
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .game-card {
+            background: var(--card);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 107, 53, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .game-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            position: relative;
+        }
+
+        .game-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--gradient-1);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .game-info {
+            padding: 20px;
+        }
+
+        .game-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .game-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .game-players {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .game-rating {
+            color: var(--secondary);
+        }
+
+        .game-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .btn-play {
+            width: 100%;
+            padding: 12px;
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-play:hover {
+            box-shadow: var(--glow);
+            transform: scale(1.02);
+        }
+
+        /* ===== LEADERBOARD ===== */
+        .leaderboard-section {
+            padding: 80px 0;
+            background: var(--dark);
+        }
+
+        .leaderboard-table {
+            background: var(--card);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .leaderboard-header {
+            display: grid;
+            grid-template-columns: 80px 2fr 1fr 1fr;
+            padding: 20px 30px;
+            background: rgba(255, 107, 53, 0.1);
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .leaderboard-row {
+            display: grid;
+            grid-template-columns: 80px 2fr 1fr 1fr;
+            padding: 18px 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .leaderboard-row:hover {
+            background: rgba(255, 107, 53, 0.05);
+        }
+
+        .rank {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1.2rem;
+        }
+
+        .rank-1 { color: #ffd700; }
+        .rank-2 { color: #c0c0c0; }
+        .rank-3 { color: #cd7f32; }
+
+        .player-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .player-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .player-name {
+            font-weight: 600;
+        }
+
+        /* ===== TOURNAMENTS ===== */
+        .tournaments-section {
+            padding: 80px 0;
+            background: var(--darker);
+        }
+
+        .tournament-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .tournament-card {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .tournament-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 107, 53, 0.3);
+        }
+
+        .tournament-card.featured {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1) 0%, rgba(123, 44, 191, 0.1) 100%);
+            border: 2px solid rgba(255, 107, 53, 0.3);
+        }
+
+        .tournament-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #ff4757;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            animation: pulse 2s infinite;
+        }
+
+        .tournament-badge.upcoming {
+            background: var(--accent);
+            animation: none;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .tournament-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .tournament-info p {
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .tournament-info i {
+            color: var(--primary);
+            margin-right: 8px;
+            width: 20px;
+        }
+
+        .btn-join {
+            width: 100%;
+            margin-top: 20px;
+            padding: 14px;
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-join:hover {
+            box-shadow: var(--glow);
+            transform: scale(1.02);
+        }
+
+        /* ===== MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--card);
+            border-radius: 25px;
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            animation: slideUp 0.4s;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 1.8rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-btn:hover {
+            color: var(--primary);
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: var(--gradient-1);
+            color: white;
+            border-color: transparent;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        .tab-content h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .tab-content h2 i {
+            color: var(--primary);
+            margin-right: 10px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            background: var(--dark);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: var(--text);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(255, 107, 53, 0.2);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 15px;
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary:hover {
+            box-shadow: var(--glow);
+            transform: translateY(-2px);
+        }
+
+        /* Game Modal */
+        .game-modal .modal-content {
+            max-width: 800px;
+            text-align: center;
+        }
+
+        .game-placeholder {
+            padding: 60px 20px;
+        }
+
+        .game-icon {
+            font-size: 5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .game-note {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin: 15px 0 25px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--dark);
+            padding: 60px 0 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            margin: 15px 0;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: var(--card);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-links h4 {
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+
+        .footer-links a {
+            display: block;
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-bottom: 12px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom i {
+            color: #ff4757;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .glitch {
+                font-size: 3rem;
+            }
+            
+            .stats {
+                gap: 30px;
+            }
+            
+            .stat-num {
+                font-size: 1.8rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+            
+            .leaderboard-header,
+            .leaderboard-row {
+                grid-template-columns: 50px 2fr 1fr;
+                font-size: 0.85rem;
+            }
+            
+            .leaderboard-header span:last-child,
+            .leaderboard-row span:last-child {
+                display: none;
+            }
+            
+            .tournament-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login/Register Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div class="auth-tabs">
+                <button class="tab-btn active" onclick="showTab('login')">Login</button>
+                <button class="tab-btn" onclick="showTab('register')">Register</button>
+            </div>
+            
+            <!-- Login Form -->
+            <div id="loginTab" class="tab-content active">
+                <h2><i class="fas fa-gamepad"></i> Welcome Back!</h2>
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="loginUsername" placeholder="Enter Username" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="loginPassword" placeholder="Enter Password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Register Form -->
+            <div id="registerTab" class="tab-content">
+                <h2><i class="fas fa-user-plus"></i> Join GameVerse</h2>
+                <form id="registerForm" onsubmit="handleRegister(event)">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="regUsername" placeholder="Choose Username" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="regEmail" placeholder="Email Address" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="regPassword" placeholder="Create Password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-user-plus"></i> Create Account
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-gamepad"></i>
+                <span>GameVerse</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#games">Games</a></li>
+                <li><a href="#leaderboard">Leaderboard</a></li>
+                <li><a href="#tournaments">Tournaments</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div id="userSection" class="hidden">
+                    <div class="user-info">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=gamer" alt="Avatar" class="user-avatar">
+                        <span id="usernameDisplay">Player</span>
+                        <div class="coins"><i class="fas fa-coins"></i> <span id="userCoins">1000</span></div>
+                    </div>
+                    <button onclick="logout()" class="btn-logout"><i class="fas fa-sign-out-alt"></i></button>
+                </div>
+                <button id="loginBtn" class="btn-login" onclick="openModal()">
+                    <i class="fas fa-user"></i> Login
+                </button>
+            </div>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="glitch" data-text="GAMEVERSE">GAMEVERSE</h1>
+            <p class="hero-subtitle">Play. Compete. Win. 🏆</p>
+            <p class="hero-desc">Join millions of players worldwide. Play Ludo, PUBG, Aviator & 50+ games online!</p>
+            <div class="hero-buttons">
+                <a href="#games" class="btn-glow"><i class="fas fa-play"></i> Play Now</a>
+                <a href="#tournaments" class="btn-outline"><i class="fas fa-trophy"></i> Tournaments</a>
+            </div>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-num">2M+</span>
+                    <span class="stat-label">Players</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-num">50+</span>
+                    <span class="stat-label">Games</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-num">₹10Cr+</span>
+                    <span class="stat-label">Won</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-particles" id="particles"></div>
+    </section>
+
+    <!-- Game Categories -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-th-large"></i> Game Categories</h2>
+            <div class="category-grid">
+                <div class="category-card active" onclick="filterGames('all')">
+                    <i class="fas fa-border-all"></i>
+                    <span>All Games</span>
+                </div>
+                <div class="category-card" onclick="filterGames('action')">
+                    <i class="fas fa-crosshairs"></i>
+                    <span>Action</span>
+                </div>
+                <div class="category-card" onclick="filterGames('strategy')">
+                    <i class="fas fa-chess"></i>
+                    <span>Strategy</span>
+                </div>
+                <div class="category-card" onclick="filterGames('casual')">
+                    <i class="fas fa-dice"></i>
+                    <span>Casual</span>
+                </div>
+                <div class="category-card" onclick="filterGames('casino')">
+                    <i class="fas fa-gem"></i>
+                    <span>Casino</span>
+                </div>
+                <div class="category-card" onclick="filterGames('racing')">
+                    <i class="fas fa-car"></i>
+                    <span>Racing</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Games Section -->
+    <section id="games" class="games-section">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-fire"></i> Popular Games</h2>
+            <div class="games-grid" id="gamesGrid">
+                <!-- Games will be loaded by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Leaderboard -->
+    <section id="leaderboard" class="leaderboard-section">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-crown"></i> Top Players</h2>
+            <div class="leaderboard-table">
+                <div class="leaderboard-header">
+                    <span>Rank</span>
+                    <span>Player</span>
+                    <span>Games Won</span>
+                    <span>Earnings</span>
+                </div>
+                <div id="leaderboardBody">
+                    <!-- Loaded by JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tournaments -->
+    <section id="tournaments" class="tournaments-section">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-trophy"></i> Live Tournaments</h2>
+            <div class="tournament-cards">
+                <div class="tournament-card featured">
+                    <div class="tournament-badge">LIVE</div>
+                    <div class="tournament-info">
+                        <h3>PUBG Mobile Championship</h3>
+                        <p><i class="fas fa-users"></i> 10,234 Players</p>
+                        <p><i class="fas fa-award"></i> Prize Pool: ₹5,00,000</p>
+                        <p><i class="fas fa-clock"></i> Ends in: 02:34:15</p>
+                    </div>
+                    <button class="btn-join" onclick="joinTournament('pubg')">Join Now</button>
+                </div>
+                <div class="tournament-card">
+                    <div class="tournament-badge upcoming">UPCOMING</div>
+                    <div class="tournament-info">
+                        <h3>Ludo Masters</h3>
+                        <p><i class="fas fa-users"></i> 5,678 Players</p>
+                        <p><i class="fas fa-award"></i> Prize Pool: ₹1,00,000</p>
+                        <p><i class="fas fa-clock"></i> Starts in: 04:00:00</p>
+                    </div>
+                    <button class="btn-join" onclick="joinTournament('ludo')">Register</button>
+                </div>
+                <div class="tournament-card">
+                    <div class="tournament-badge upcoming">UPCOMING</div>
+                    <div class="tournament-info">
+                        <h3>Aviator High Stakes</h3>
+                        <p><i class="fas fa-users"></i> 3,456 Players</p>
+                        <p><i class="fas fa-award"></i> Prize Pool: ₹2,00,000</p>
+                        <p><i class="fas fa-clock"></i> Starts in: 12:00:00</p>
+                    </div>
+                    <button class="btn-join" onclick="joinTournament('aviator')">Register</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <i class="fas fa-gamepad"></i>
+                        <span>GameVerse</span>
+                    </div>
+                    <p>India\'s #1 Online Gaming Platform</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="#games">All Games</a>
+                    <a href="#leaderboard">Leaderboard</a>
+                    <a href="#tournaments">Tournaments</a>
+                    <a href="#">How to Play</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <a href="#">Help Center</a>
+                    <a href="#">Contact Us</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 GameVerse. All rights reserved. | Made with <i class="fas fa-heart"></i> for Gamers</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Game Play Modal -->
+    <div id="gameModal" class="modal game-modal">
+        <div class="modal-content game-content">
+            <span class="close-btn" onclick="closeGameModal()">&times;</span>
+            <div id="gameContainer">
+                <h2 id="gameTitle">Game Name</h2>
+                <div class="game-placeholder">
+                    <i class="fas fa-gamepad game-icon"></i>
+                    <p>Game loading...</p>
+                    <p class="game-note">This is a demo. In production, the actual game would load here.</p>
+                    <button class="btn-primary" onclick="startGameDemo()">
+                        <i class="fas fa-play"></i> Start Game
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GAME DATA =====
+        const games = [
+            {
+                id: 1,
+                name: "Ludo King",
+                category: "casual",
+                players: "50M+",
+                rating: 4.5,
+                image: "https://images.unsplash.com/photo-1611996900188-b34f97c9480d?w=400&h=250&fit=crop",
+                desc: "Classic board game with friends & family. Roll the dice and race to the finish!",
+                color: "#ff6b35"
+            },
+            {
+                id: 2,
+                name: "PUBG Mobile",
+                category: "action",
+                players: "100M+",
+                rating: 4.8,
+                image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=400&h=250&fit=crop",
+                desc: "Battle royale shooter. Drop in, gear up, and fight to be the last one standing!",
+                color: "#f7c531"
+            },
+            {
+                id: 3,
+                name: "Aviator",
+                category: "casino",
+                players: "5M+",
+                rating: 4.3,
+                image: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=400&h=250&fit=crop",
+                desc: "Crash game! Watch the plane fly and cash out before it crashes!",
+                color: "#00d4ff"
+            },
+            {
+                id: 4,
+                name: "Free Fire",
+                category: "action",
+                players: "80M+",
+                rating: 4.6,
+                image: "https://images.unsplash.com/photo-1552820728-8b83bb6b2b0a?w=400&h=250&fit=crop",
+                desc: "Fast-paced battle royale. 10-minute matches for ultimate survival!",
+                color: "#ff4757"
+            },
+            {
+                id: 5,
+                name: "Chess Master",
+                category: "strategy",
+                players: "10M+",
+                rating: 4.7,
+                image: "https://images.unsplash.com/photo-1529699211952-734e80c4d42b?w=400&h=250&fit=crop",
+                desc: "Classic chess with AI and multiplayer modes. Think before you move!",
+                color: "#7b2cbf"
+            },
+            {
+                id: 6,
+                name: "Teen Patti",
+                category: "casino",
+                players: "30M+",
+                rating: 4.4,
+                image: "https://images.unsplash.com/photo-1511193311914-0346f16efe90?w=400&h=250&fit=crop",
+                desc: "India's favorite card game. Play with real players and win big!",
+                color: "#e84393"
+            },
+            {
+                id: 7,
+                name: "Asphalt 9",
+                category: "racing",
+                players: "20M+",
+                rating: 4.6,
+                image: "https://images.unsplash.com/photo-1511994714008-b6d68a8b32a2?w=400&h=250&fit=crop",
+                desc: "High-octane racing with supercars. Drift, boost, and win!",
+                color: "#00b894"
+            },
+            {
+                id: 8,
+                name: "FIFA Mobile",
+                category: "sports",
+                players: "40M+",
+                rating: 4.5,
+                image: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=400&h=250&fit=crop",
+                desc: "Build your dream team and compete in football matches worldwide!",
+                color: "#0984e3"
+            }
+        ];
+
+        const leaderboardData = [
+            { rank: 1, name: "ProGamer_99", avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=pro", wins: 1250, earnings: "₹5,20,000" },
+            { rank: 2, name: "NightHawk", avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=night", wins: 1120, earnings: "₹4,80,000" },
+            { rank: 3, name: "DragonSlayer", avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=dragon", wins: 980, earnings: "₹3,90,000" },
+            { rank: 4, name: "ShadowKing", avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=shadow", wins: 890, earnings: "₹3,20,000" },
+            { rank: 5, name: "ThunderBolt", avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=thunder", wins: 760, earnings: "₹2,80,000" },
+            { rank: 6, name: "PhoenixRise", avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=phoenix", wins: 650, earnings: "₹2,10,000" },
+            { rank: 7, name: "IceQueen", avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=ice", wins: 540, earnings: "₹1,80,000" },
+            { rank: 8, name: "FireStorm", avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=fire", wins: 430, earnings: "₹1,50,000" }
+        ];
+
+        // ===== AUTHENTICATION =====
+        let currentUser = null;
+
+        function initAuth() {
+            const savedUser = localStorage.getItem('gameverse_user');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                updateUIForLoggedInUser();
+            }
+        }
+
+        function openModal() {
+            document.getElementById('authModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('authModal').classList.remove('active');
+        }
+
+        function showTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tab + 'Tab').classList.add('active');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Check if user exists
+            const users = JSON.parse(localStorage.getItem('gameverse_users') || '[]');
+            const user = users.find(u => u.username === username && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('gameverse_user', JSON.stringify(user));
+                updateUIForLoggedInUser();
+                closeModal();
+                showNotification(`Welcome back, ${username}! 🎮`, 'success');
+            } else {
+                showNotification('Invalid username or password!', 'error');
+            }
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const username = document.getElementById('regUsername').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            
+            const users = JSON.parse(localStorage.getItem('gameverse_users') || '[]');
+            
+            if (users.find(u => u.username === username)) {
+                showNotification('Username already exists!', 'error');
+                return;
+            }
+            
+            const newUser = {
+                username,
+                email,
+                password,
+                coins: 1000,
+                avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${username}`
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('gameverse_users', JSON.stringify(users));
+            localStorage.setItem('gameverse_user', JSON.stringify(newUser));
+            
+            currentUser = newUser;
+            updateUIForLoggedInUser();
+            closeModal();
+            showNotification(`Welcome to GameVerse, ${username}! 🎉`, 'success');
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('gameverse_user');
+            document.getElementById('userSection').classList.add('hidden');
+            document.getElementById('loginBtn').classList.remove('hidden');
+            showNotification('Logged out successfully!', 'info');
+        }
+
+        function updateUIForLoggedInUser() {
+            if (!currentUser) return;
+            
+            document.getElementById('loginBtn').classList.add('hidden');
+            document.getElementById('userSection').classList.remove('hidden');
+            document.getElementById('usernameDisplay').textContent = currentUser.username;
+            document.getElementById('userCoins').textContent = currentUser.coins;
+            
+            // Update avatar
+            const avatar = document.querySelector('.user-avatar');
+            if (avatar) avatar.src = currentUser.avatar;
+        }
+
+        // ===== GAMES =====
+        function renderGames(filter = 'all') {
+            const grid = document.getElementById('gamesGrid');
+            const filteredGames = filter === 'all' ? games : games.filter(g => g.category === filter);
+            
+            grid.innerHTML = filteredGames.map(game => `
+                <div class="game-card" data-category="${game.category}">
+                    <div style="position: relative;">
+                        <img src="${game.image}" alt="${game.name}" class="game-image">
+                        <span class="game-badge">${game.category.toUpperCase()}</span>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">${game.name}</h3>
+                        <div class="game-meta">
+                            <span class="game-players"><i class="fas fa-users"></i> ${game.players}</span>
+                            <span class="game-rating"><i class="fas fa-star"></i> ${game.rating}</span>
+                        </div>
+                        <p class="game-desc">${game.desc}</p>
+                        <button class="btn-play" onclick="openGame('${game.name}')">
+                            <i class="fas fa-play"></i> Play Now
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterGames(category) {
+            document.querySelectorAll('.category-card').forEach(card => card.classList.remove('active'));
+            event.target.closest('.category-card').classList.add('active');
+            renderGames(category);
+        }
+
+        function openGame(gameName) {
+            if (!currentUser) {
+                showNotification('Please login first to play!', 'warning');
+                openModal();
+                return;
+            }
+            
+            document.getElementById('gameTitle').textContent = gameName;
+            document.getElementById('gameModal').classList.add('active');
+        }
+
+        function closeGameModal() {
+            document.getElementById('gameModal').classList.remove('active');
+        }
+
+        function startGameDemo() {
+            showNotification('Game starting... Get ready! 🚀', 'success');
+            setTimeout(() => {
+                showNotification('This is a demo. Real game integration coming soon!', 'info');
+            }, 2000);
+        }
+
+        // ===== LEADERBOARD =====
+        function renderLeaderboard() {
+            const body = document.getElementById('leaderboardBody');
+            body.innerHTML = leaderboardData.map(player => `
+                <div class="leaderboard-row">
+                    <span class="rank rank-${player.rank}">#${player.rank}</span>
+                    <div class="player-info">
+                        <img src="${player.avatar}" alt="${player.name}" class="player-avatar">
+                        <span class="player-name">${player.name}</span>
+                    </div>
+                    <span>${player.wins}</span>
+                    <span style="color: var(--secondary); font-weight: 700;">${player.earnings}</span>
+                </div>
+            `).join('');
+        }
+
+        // ===== TOURNAMENTS =====
+        function joinTournament(game) {
+            if (!currentUser) {
+                showNotification('Please login to join tournaments!', 'warning');
+                openModal();
+                return;
+            }
+            showNotification(`Registered for ${game.toUpperCase()} tournament! Good luck! 🏆`, 'success');
+        }
+
+        // ===== NOTIFICATIONS =====
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                padding: 15px 25px;
+                border-radius: 12px;
+                color: white;
+                font-weight: 600;
+                z-index: 3000;
+                animation: slideIn 0.3s;
+                max-width: 350px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            `;
+            
+            const colors = {
+                success: 'linear-gradient(135deg, #00b894, #00cec9)',
+                error: 'linear-gradient(135deg, #ff4757, #ff6348)',
+                warning: 'linear-gradient(135deg, #f7c531, #fdcb6e)',
+                info: 'linear-gradient(135deg, #0984e3, #74b9ff)'
+            };
+            
+            notification.style.background = colors[type] || colors.info;
+            notification.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'times-circle' : type === 'warning' ? 'exclamation-triangle' : 'info-circle'}"></i> ${message}`;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s forwards';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // ===== PARTICLES =====
+        function createParticles() {
+            const container = document.getElementById('particles');
+            if (!container) return;
+            
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.style.cssText = `
+                    position: absolute;
+                    width: ${Math.random() * 4 + 1}px;
+                    height: ${Math.random() * 4 + 1}px;
+                    background: ${Math.random() > 0.5 ? 'var(--primary)' : 'var(--accent)'};
+                    border-radius: 50%;
+                    left: ${Math.random() * 100}%;
+                    top: ${Math.random() * 100}%;
+                    opacity: ${Math.random() * 0.5 + 0.1};
+                    animation: float ${Math.random() * 5 + 3}s ease-in-out infinite;
+                    animation-delay: ${Math.random() * 3}s;
+                `;
+                container.appendChild(particle);
+            }
+        }
+
+        // ===== MOBILE MENU =====
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        // ===== SMOOTH SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ===== INIT =====
+        document.addEventListener('DOMContentLoaded', () => {
+            initAuth();
+            renderGames();
+            renderLeaderboard();
+            createParticles();
+            
+            // Close modal on outside click
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        modal.classList.remove('active');
+                    }
+                });
+            });
+        });
+
+        // Add animation styles
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100px); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100px); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>'''
+
+with open('/mnt/agents/output/GameVerse.html', 'w', encoding='utf-8') as f:
+    f.write(single_file_content)
+
+print("✅ Single file GameVerse.html saved successfully!")
+print("📁 Size:", len(single_file_content), "characters")
